@@ -1,0 +1,23 @@
+name: Check HYROX spectator tickets
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"  # every 10 minutes (GitHub may run a few minutes late)
+  workflow_dispatch:
+    inputs:
+      test_notify:
+        description: "Send a test notification instead of checking"
+        type: boolean
+        default: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check availability
+        env:
+          NTFY_TOPIC: hyrox-kl-0e15eebafb2a
+          TEST_NOTIFY: ${{ inputs.test_notify && '1' || '0' }}
+        run: python3 check.py

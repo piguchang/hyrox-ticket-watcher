@@ -1,8 +1,8 @@
-"""Check HYROX Kuala Lumpur for HYROX PRO DOUBLES MEN | Saturday availability.
+"""Check HYROX Kuala Lumpur for SPECTATOR | Sunday (13 Dec) availability.
 
 Two signals, both from live Next.js __NEXT_DATA__ embedded in the pages (served no-store):
   1. The ticket shop the user buys from: shop.saleStatus ("soldOut" when nothing is left)
-     and whether the Pro Doubles Men ticket is active in that shop.
+     and whether the target ticket is active in that shop.
   2. The main checkout: per-ticket `v` = tickets left (negative = oversold), `active` = on sale.
 The shop uses the event's global inventory, so returned tickets should show in both.
 Alert when either signal shows availability.
@@ -17,16 +17,16 @@ import re
 import sys
 import urllib.request
 
-SHOP_URL = "https://malaysia.hyrox.com/event/6a3e77e782e963fd28e1beeb/6b000e9612c3f2dc50dabd02"
+SHOP_URL = "https://malaysia.hyrox.com/event/6a3e77e782e963fd28e1beeb/6b000f2dcf8a88a7d66b7561"
 CHECKOUT_URL = (
     "https://malaysia.hyrox.com/checkout/"
     "hyrox-airasia-kuala-lumpur-season-26-27-gjo5z9?embedded=true&boxOnly=true"
 )
 BUY_URL = SHOP_URL
-TICKET_ID = "6a3e77e7a9a9cd1351a1034c"  # HYROX PRO DOUBLES MEN | Saturday
-TICKET_NAME = "HYROX PRO DOUBLES MEN | Saturday"
-# Stop checking after Sat 12 Dec 2026, midnight Kuala Lumpur time (16:00 UTC).
-STOP_AFTER = dt.datetime(2026, 12, 12, 16, 0, tzinfo=dt.timezone.utc)
+TICKET_ID = "6a3e77e7a9a9cd1351a10399"  # SPECTATOR | Sunday
+TICKET_NAME = "SPECTATOR | Sunday"
+# Stop checking after Sun 13 Dec 2026, midnight Kuala Lumpur time (16:00 UTC), when sales end.
+STOP_AFTER = dt.datetime(2026, 12, 13, 16, 0, tzinfo=dt.timezone.utc)
 UA = "Mozilla/5.0 (compatible; ticket-availability-check/1.0)"
 
 
@@ -70,7 +70,7 @@ def main():
         notify("HYROX watcher test", "Test alert: notifications are working.", "high", "white_check_mark")
         return 0
     if now > STOP_AFTER:
-        print("race day has passed; nothing to do")
+        print("sales have ended; nothing to do")
         return 0
     try:
         shop = page_props(SHOP_URL)["shop"]
@@ -92,7 +92,7 @@ def main():
     if shop_open or checkout_open:
         detail = f"{left} left" if left > 0 else f"shop status: {shop_status}"
         notify(
-            "PRO DOUBLES MEN (Sat) may be AVAILABLE",
+            "SPECTATOR Sunday tickets may be AVAILABLE",
             f"{detail}, RM{ct.get('price')}. Tap to open the ticket shop.",
             "urgent",
             "rotating_light,ticket",

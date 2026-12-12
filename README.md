@@ -1,9 +1,9 @@
 # hyrox-ticket-watcher
 
-Checks the HYROX Kuala Lumpur checkout every 10 minutes for **SPECTATOR | Saturday (12 Dec)** tickets
+Checks HYROX Kuala Lumpur every 10 minutes for **HYROX PRO DOUBLES MEN | Saturday (12 Dec)** tickets
 and sends an urgent ntfy push (topic set in `.github/workflows/check.yml`) when any are available.
 
-- `check.py` reads the live ticket data embedded in the checkout page (`v` = tickets left, `active` = on sale).
-- Runs via GitHub Actions on a `*/10` schedule; stops itself after 12 Dec 2026, 18:00 KL time.
-- Test alerts: Actions → "Check HYROX spectator tickets" → Run workflow → tick "Send a test notification".
+- `check.py` reads live data from the ticket shop (`saleStatus`) and the main checkout (`v` = tickets left, `active` = on sale), and alerts if either shows availability.
+- Runs via GitHub Actions on a `*/10` schedule; stops itself at midnight KL time on 12 Dec 2026.
+- Test alerts: Actions → "Check HYROX Pro Doubles Men tickets" → Run workflow → tick "Send a test notification".
 - To stop early: Actions → the workflow → "…" → Disable workflow.

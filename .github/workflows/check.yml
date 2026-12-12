@@ -1,4 +1,4 @@
-name: Check HYROX spectator tickets
+name: Check HYROX Pro Doubles Men tickets
 
 on:
   schedule:

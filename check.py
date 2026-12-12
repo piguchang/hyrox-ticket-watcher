@@ -25,8 +25,8 @@ CHECKOUT_URL = (
 BUY_URL = SHOP_URL
 TICKET_ID = "6a3e77e7a9a9cd1351a10399"  # SPECTATOR | Sunday
 TICKET_NAME = "SPECTATOR | Sunday"
-# Stop checking after Sun 13 Dec 2026, midnight Kuala Lumpur time (16:00 UTC), when sales end.
-STOP_AFTER = dt.datetime(2026, 12, 13, 16, 0, tzinfo=dt.timezone.utc)
+# Stop checking after Sun 13 Dec 2026, 4pm Kuala Lumpur time (08:00 UTC).
+STOP_AFTER = dt.datetime(2026, 12, 13, 8, 0, tzinfo=dt.timezone.utc)
 UA = "Mozilla/5.0 (compatible; ticket-availability-check/1.0)"
 
 
